@@ -104,6 +104,45 @@ jupyter notebook
 
 ---
 
+## 🏗️ Snake Game Architecture
+
+```mermaid
+flowchart TB
+    subgraph UI["🖥️ Browser (index.html)"]
+        BOARD["🎮 Game Board<br/>16x16 grid"]
+        SCORE["📊 Score Display"]
+        STATUS["📝 Status Text"]
+        CTRLS["⌨️ Arrow/WASD Keys<br/>🖱️ On-screen Buttons"]
+    end
+
+    subgraph Logic["🧠 Game Logic (game-logic.js)"]
+        INIT["createInitialState()"]
+        STEP["stepGame()"]
+        QUEUE["queueDirection()"]
+        FOOD["placeFood()"]
+        PAUSE["togglePause()"]
+    end
+
+    subgraph Controller["🎮 Controller (main.js)"]
+        RENDER["render()"]
+        LOOP["syncLoop()"]
+        EVENTS["keydown + click handlers"]
+    end
+
+    UI --> EVENTS
+    EVENTS --> QUEUE
+    QUEUE --> STEP
+    STEP --> FOOD
+    STEP --> RENDER
+    RENDER --> BOARD
+    LOOP --> STEP
+    PAUSE --> LOOP
+
+    style BOARD fill:#1a1a2e,stroke:#e94560,color:#fff
+    style LOGIC fill:#16213e,stroke:#0f3460,color:#fff
+    style CTRL fill:#1a1a2e,stroke:#e94560,color:#fff
+```
+
 ## 📁 Repository Structure
 
 ```
@@ -112,10 +151,9 @@ Project/
 ├── styles.css                  # Snake Game — styling
 ├── src/
 │   ├── main.js                 # Snake Game — UI controller
-│   └── game-logic.js           # Snake Game — pure game logic
+│   └── game-logic.js           # Snake Game — pure game logic (exported)
 ├── README.md                   # This file
 ├── LICENSE                     # Apache 2.0
-├── Assignment for Winsoft      # Case study assignment
 ├── Car_Price_Predection.ipynb
 ├── Classification model to identify employee attrition.ipynb
 ├── Classification Model to Identify Multiple Diseases.ipynb
@@ -123,7 +161,6 @@ Project/
 ├── Diabetes_Predictor.ipynb
 ├── ML Project Regression model cement .ipynb
 ├── Restaurant_Review_Classification_Project.ipynb
-├── Account_Managment__System.ipynb
 └── .github/                    # Issue & PR templates
 ```
 
