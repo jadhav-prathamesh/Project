@@ -1,48 +1,141 @@
-# Snake Game
+<div align="center">
+  <h1>🐍 Snake Game & ML Projects</h1>
+  <p><strong>A showcase of versatile engineering — from browser games to machine learning</strong></p>
 
-A clean, dependency-free browser version of the classic Snake game built with HTML, CSS, and JavaScript.
+  <p>
+    <a href="#-snake-game"><strong>Snake Game</strong></a> •
+    <a href="#-machine-learning-projects"><strong>ML Projects</strong></a> •
+    <a href="#get-started"><strong>Get Started</strong></a>
+  </p>
 
-This project focuses on simple gameplay, responsive controls, and an interface that works well on both desktop and smaller screens.
+  <p>
+    <img src="https://img.shields.io/badge/status-active-success" alt="Active">
+    <img src="https://img.shields.io/badge/license-Apache%202.0-green" alt="Apache 2.0">
+    <img src="https://img.shields.io/badge/web-HTML%2FCSS%2FJS-orange" alt="Web">
+    <img src="https://img.shields.io/badge/python-ML%20Notebooks-blue" alt="Notebooks">
+    <img src="https://img.shields.io/badge/PRs-welcome-important" alt="PRs welcome">
+  </p>
+</div>
 
-## Features
+---
 
-- Classic Snake gameplay in the browser
-- Keyboard controls with `Arrow` keys or `W`, `A`, `S`, `D`
-- Pause and restart controls
-- Score tracking
-- Collision detection for walls and self-contact
-- On-screen controls for smaller screens
-- No external libraries or build setup required
+## 🐍 Snake Game
 
-## Tech Stack
+A clean, dependency-free browser version of the classic Snake game built with vanilla HTML, CSS, and JavaScript. Focused on smooth gameplay, responsive controls, and a polished visual design.
 
-`HTML` `CSS` `JavaScript`
+### Features
 
-## Run Locally
+- 🎮 Classic Snake gameplay with keyboard & touch controls
+- ⌨️ **Arrow keys** or **WASD** support
+- ⏸️ Pause and restart controls
+- 📊 Score tracking with live updates
+- 🧱 Collision detection for walls and self-contact
+- 📱 On-screen directional buttons for mobile
+- 🎨 Clean, warm-toned visual design
+- 🚫 **No external libraries or build tools** — open `index.html` and play
 
-You can open `index.html` directly in your browser, or run a small local server:
+### Tech Stack
 
-```powershell
+| Technology | Purpose |
+|------------|---------|
+| HTML5 | Structure & semantics |
+| CSS3 | Styling, layout, responsive design |
+| JavaScript (ES Modules) | Game logic, DOM manipulation |
+
+### Quick Start
+
+```bash
+# Option 1: Direct open
+open index.html
+
+# Option 2: Local server
 python -m http.server 8000
+# Visit http://localhost:8000
 ```
 
-Then visit:
+---
 
-```text
-http://localhost:8000/
+## 🤖 Machine Learning Projects
+
+A collection of hands-on ML notebooks covering diverse problem domains:
+
+### Notebooks
+
+| # | Project | Domain | Description |
+|---|---------|--------|-------------|
+| 1 | 🏠 **Car Price Prediction** | Regression | Predict used car prices from features |
+| 2 | 📉 **Cement Strength Prediction** | Regression | ML regression model for concrete strength |
+| 3 | 🩺 **Diabetes Predictor** | Classification | Predict diabetes onset from health metrics |
+| 4 | 💼 **Employee Attrition** | Classification | Identify employees at risk of leaving |
+| 5 | 🦠 **Multiple Disease Classification** | Multi-class | Identify diseases from symptoms |
+| 6 | 🏪 **Restaurant Review Classification** | NLP | Sentiment analysis on restaurant reviews |
+| 7 | 🏗️ **Crack Detection** | Computer Vision | Detect structural cracks from images |
+| 8 | 👤 **Account Management System** | Full-stack | Web-based account management |
+
+### Running Notebooks
+
+```bash
+# Install Jupyter
+python -m pip install jupyter
+
+# Launch
+jupyter notebook
 ```
 
-## Project Goal
+---
 
-The goal of this project is to build a polished browser game using only core web technologies while keeping the code easy to understand and extend.
+## 🚀 Get Started
 
-## Manual Verification Checklist
+### Snake Game (Instant)
 
-- Start the game with arrow keys or `W`, `A`, `S`, `D`
-- Confirm the snake moves one cell per tick and cannot reverse directly into itself
-- Eat food and confirm the score increases and the snake grows
-- Confirm food never appears on top of the snake
-- Hit a wall or your own body and confirm the game ends
-- Use `Pause` and confirm movement stops until resumed
-- Use `Restart` and confirm the board, score, and snake reset
-- On smaller screens, confirm the on-screen direction buttons work
+```bash
+# Just open the file
+open index.html
+```
+
+### ML Notebooks
+
+```bash
+git clone https://github.com/jadhav-prathamesh/Project.git
+cd Project
+python -m pip install jupyter scikit-learn pandas matplotlib
+jupyter notebook
+```
+
+---
+
+## 📁 Repository Structure
+
+```
+Project/
+├── index.html                  # Snake Game — entry point
+├── styles.css                  # Snake Game — styling
+├── src/
+│   ├── main.js                 # Snake Game — UI controller
+│   └── game-logic.js           # Snake Game — pure game logic
+├── README.md                   # This file
+├── LICENSE                     # Apache 2.0
+├── Assignment for Winsoft      # Case study assignment
+├── Car_Price_Predection.ipynb
+├── Classification model to identify employee attrition.ipynb
+├── Classification Model to Identify Multiple Diseases.ipynb
+├── Crack_detection.ipynb
+├── Diabetes_Predictor.ipynb
+├── ML Project Regression model cement .ipynb
+├── Restaurant_Review_Classification_Project.ipynb
+├── Account_Managment__System.ipynb
+└── .github/                    # Issue & PR templates
+```
+
+---
+
+## 📜 License
+
+This project is licensed under the **Apache License 2.0** — see [LICENSE](LICENSE) for details.
+
+---
+
+<div align="center">
+  <sub>From browser games to ML — built with ❤️</sub>
+</div>
+
