@@ -1,178 +1,163 @@
 <div align="center">
-  <h1>🐍 Snake Game & ML Projects</h1>
-  <p><strong>A showcase of versatile engineering — from browser games to machine learning</strong></p>
 
-  <p>
-    <a href="#-snake-game"><strong>Snake Game</strong></a> •
-    <a href="#-machine-learning-projects"><strong>ML Projects</strong></a> •
-    <a href="#get-started"><strong>Get Started</strong></a>
-  </p>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:15803d,100:22c55e&height=175&section=header&text=Snake%20Game%20%26%20ML%20Notebooks&fontSize=34&fontColor=ffffff&fontAlignY=38&desc=Zero-Dependency%20Browser%20Snake%20Game%20%C2%B7%208%20Classic%20ML%20%26%20Python%20Notebooks&descSize=14&descColor=dcfce7&descAlignY=63" width="100%" alt="Snake Game and ML Notebooks Banner"/>
 
-  <p>
-    <img src="https://img.shields.io/badge/status-active-success" alt="Active">
-    <img src="https://img.shields.io/badge/license-Apache%202.0-green" alt="Apache 2.0">
-    <img src="https://img.shields.io/badge/web-HTML%2FCSS%2FJS-orange" alt="Web">
-    <img src="https://img.shields.io/badge/python-ML%20Notebooks-blue" alt="Notebooks">
-    <img src="https://img.shields.io/badge/PRs-welcome-important" alt="PRs welcome">
-  </p>
+<br/>
+
+[![Play Live](https://img.shields.io/badge/Play%20Snake-GitHub%20Pages-16a34a?style=for-the-badge&logo=githubpages&logoColor=white)](https://jadhav-prathamesh.github.io/Project/)
+[![CI](https://github.com/jadhav-prathamesh/Project/actions/workflows/ci.yml/badge.svg?style=for-the-badge)](https://github.com/jadhav-prathamesh/Project/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/node%3Atest-7%20passing-10b981?style=for-the-badge&logo=nodedotjs&logoColor=white)](tests/game-logic.test.mjs)
+[![Explore the diagram](https://img.shields.io/badge/Explore%20the%20diagram-GitDiagram-6d28d9?style=for-the-badge&logo=mermaid&logoColor=white)](https://gitdiagram.com/jadhav-prathamesh/Project)
+[![License](https://img.shields.io/badge/License-Apache%202.0-f59e0b?style=for-the-badge)](LICENSE)
+
+<br/>
+
+**A dependency-free vanilla JS Snake Game (playable live on GitHub Pages) alongside 8 exploratory ML & Python notebooks spanning regression, classification, NLP, and computer vision.**
+
+[🎮 **Play Live**](https://jadhav-prathamesh.github.io/Project/) &nbsp;·&nbsp;
+[📐 **Architecture**](#-snake-game-architecture) &nbsp;·&nbsp;
+[🤖 **Notebooks**](#-machine-learning--python-notebooks) &nbsp;·&nbsp;
+[⚙️ **Quick Start**](#-quick-start) &nbsp;·&nbsp;
+[⚠️ **Limitations**](#-limitations--repo-note)
+
 </div>
 
 ---
 
-## 🐍 Snake Game
+## 🎯 What's Inside
 
-A clean, dependency-free browser version of the classic Snake game built with vanilla HTML, CSS, and JavaScript. Focused on smooth gameplay, responsive controls, and a polished visual design.
+This repository combines two tracks:
+1. **Browser Snake Game** (`index.html`, `styles.css`, `src/`) — clean separation between pure ES-module game logic (`src/game-logic.js`) and DOM rendering (`src/main.js`), zero build step, keyboard + touch controls, and Node built-in unit tests.
+2. **8 ML & Python Notebooks** — early learning notebooks covering tabular regression/classification, NLP sentiment, computer vision crack detection, and a CLI account-management menu.
 
-### Features
+---
 
-- 🎮 Classic Snake gameplay with keyboard & touch controls
-- ⌨️ **Arrow keys** or **WASD** support
-- ⏸️ Pause and restart controls
-- 📊 Score tracking with live updates
-- 🧱 Collision detection for walls and self-contact
-- 📱 On-screen directional buttons for mobile
-- 🎨 Clean, warm-toned visual design
-- 🚫 **No external libraries or build tools** — open `index.html` and play
+## 📐 Snake Game Architecture
 
-### Tech Stack
+```mermaid
+flowchart TB
+    classDef ui fill:#1d4ed8,stroke:#93c5fd,color:#ffffff,stroke-width:1.5px
+    classDef logic fill:#15803d,stroke:#86efac,color:#ffffff,stroke-width:2px
+    classDef ctrl fill:#6d28d9,stroke:#c4b5fd,color:#ffffff,stroke-width:1.5px
+    classDef test fill:#0f766e,stroke:#5eead4,color:#ffffff,stroke-width:1.5px
 
-| Technology | Purpose |
-|------------|---------|
-| HTML5 | Structure & semantics |
-| CSS3 | Styling, layout, responsive design |
-| JavaScript (ES Modules) | Game logic, DOM manipulation |
+    subgraph Browser["Browser (index.html + styles.css)"]
+        Board["16×16 Game Grid &amp; Score"]:::ui
+        Ctrls["Arrow / WASD + Touch Buttons"]:::ui
+    end
 
-### Quick Start
+    subgraph Controller["DOM Controller (src/main.js)"]
+        Events["keydown / click handlers"]:::ctrl
+        Loop["setInterval tick loop (140 ms)"]:::ctrl
+        Render["render()"]:::ctrl
+    end
 
-```bash
-# Option 1: Direct open
-open index.html
+    subgraph Core["Pure Game Logic (src/game-logic.js)"]
+        Init["createInitialState() / restartGame()"]:::logic
+        Queue["queueDirection()"]:::logic
+        Step["stepGame() + placeFood()"]:::logic
+        Pause["togglePause()"]:::logic
+    end
 
-# Option 2: Local server
-python -m http.server 8000
-# Visit http://localhost:8000
+    Tests["node:test<br/>tests/game-logic.test.mjs"]:::test
+
+    Ctrls --> Events
+    Events --> Queue --> Step
+    Events --> Pause --> Loop
+    Loop --> Step
+    Init --> Render
+    Step --> Render --> Board
+    Tests -.-> Core
 ```
 
 ---
 
-## 🤖 Machine Learning Projects
+## ⚙️ Quick Start
 
-A collection of hands-on ML notebooks covering diverse problem domains:
-
-### Notebooks
-
-| # | Project | Domain | Description |
-|---|---------|--------|-------------|
-| 1 | 🏠 **Car Price Prediction** | Regression | Predict used car prices from features |
-| 2 | 📉 **Cement Strength Prediction** | Regression | ML regression model for concrete strength |
-| 3 | 🩺 **Diabetes Predictor** | Classification | Predict diabetes onset from health metrics |
-| 4 | 💼 **Employee Attrition** | Classification | Identify employees at risk of leaving |
-| 5 | 🦠 **Multiple Disease Classification** | Multi-class | Identify diseases from symptoms |
-| 6 | 🏪 **Restaurant Review Classification** | NLP | Sentiment analysis on restaurant reviews |
-| 7 | 🏗️ **Crack Detection** | Computer Vision | Detect structural cracks from images |
-| 8 | 👤 **Account Management System** | Full-stack | Web-based account management |
-
-### Running Notebooks
-
-```bash
-# Install Jupyter
-python -m pip install jupyter
-
-# Launch
-jupyter notebook
-```
-
----
-
-## 🚀 Get Started
-
-### Snake Game (Instant)
-
-```bash
-# Just open the file
-open index.html
-```
-
-### ML Notebooks
+### Play the Snake Game locally
 
 ```bash
 git clone https://github.com/jadhav-prathamesh/Project.git
 cd Project
+
+# Serve locally (required for ES modules)
+python -m http.server 8000
+# Open http://localhost:8000
+```
+
+### Run Snake Game unit tests (Node 20+, zero dependencies)
+
+```bash
+node --check src/game-logic.js
+node --check src/main.js
+node --test tests/game-logic.test.mjs
+```
+
+### Open the Notebooks
+
+```bash
 python -m pip install jupyter scikit-learn pandas matplotlib
 jupyter notebook
 ```
 
 ---
 
-## 🏗️ Snake Game Architecture
+## 🤖 Machine Learning & Python Notebooks
 
-```mermaid
-flowchart TB
-    subgraph UI["🖥️ Browser (index.html)"]
-        BOARD["🎮 Game Board<br/>16x16 grid"]
-        SCORE["📊 Score Display"]
-        STATUS["📝 Status Text"]
-        CTRLS["⌨️ Arrow/WASD Keys<br/>🖱️ On-screen Buttons"]
-    end
-
-    subgraph Logic["🧠 Game Logic (game-logic.js)"]
-        INIT["createInitialState()"]
-        STEP["stepGame()"]
-        QUEUE["queueDirection()"]
-        FOOD["placeFood()"]
-        PAUSE["togglePause()"]
-    end
-
-    subgraph Controller["🎮 Controller (main.js)"]
-        RENDER["render()"]
-        LOOP["syncLoop()"]
-        EVENTS["keydown + click handlers"]
-    end
-
-    UI --> EVENTS
-    EVENTS --> QUEUE
-    QUEUE --> STEP
-    STEP --> FOOD
-    STEP --> RENDER
-    RENDER --> BOARD
-    LOOP --> STEP
-    PAUSE --> LOOP
-
-    style BOARD fill:#1a1a2e,stroke:#e94560,color:#fff
-    style LOGIC fill:#16213e,stroke:#0f3460,color:#fff
-    style CTRL fill:#1a1a2e,stroke:#e94560,color:#fff
-```
-
-## 📁 Repository Structure
-
-```
-Project/
-├── index.html                  # Snake Game — entry point
-├── styles.css                  # Snake Game — styling
-├── src/
-│   ├── main.js                 # Snake Game — UI controller
-│   └── game-logic.js           # Snake Game — pure game logic (exported)
-├── README.md                   # This file
-├── LICENSE                     # Apache 2.0
-├── Car_Price_Predection.ipynb
-├── Classification model to identify employee attrition.ipynb
-├── Classification Model to Identify Multiple Diseases.ipynb
-├── Crack_detection.ipynb
-├── Diabetes_Predictor.ipynb
-├── ML Project Regression model cement .ipynb
-├── Restaurant_Review_Classification_Project.ipynb
-└── .github/                    # Issue & PR templates
-```
+| # | Notebook | Domain | Notes |
+| :-: | :--- | :--- | :--- |
+| 1 | `Car_Price_Predection.ipynb` | Regression | Used car price prediction |
+| 2 | `ML Project Regression model cement .ipynb` | Regression | Concrete strength prediction |
+| 3 | `Diabetes_Predictor.ipynb` | Classification | Diabetes prediction from health features |
+| 4 | `Classification model to identify employee attrition.ipynb` | Classification | Employee attrition classification |
+| 5 | `Classification Model to Identify Multiple Diseases.ipynb` | Multi-class | Disease classification from symptoms |
+| 6 | `Restaurant_Review_Classification_Project.ipynb` | NLP | Restaurant review sentiment classification |
+| 7 | `Crack_detection.ipynb` | Computer Vision | Structural crack image detection |
+| 8 | `Account_Managment__System.ipynb` | Python CLI | Console menu-based account management exercise |
 
 ---
 
-## 📜 License
+## 🔧 Configuration
 
-This project is licensed under the **Apache License 2.0** — see [LICENSE](LICENSE) for details.
+No API keys, `.env` files, or build tools are required for the Snake Game.
+
+| Constant (`src/game-logic.js`) | Default | Purpose |
+| :--- | :---: | :--- |
+| `GRID_SIZE` | `16` | Board width/height in cells (`16 × 16`) |
+| `INITIAL_DIRECTION` | `"right"` | Starting movement direction |
+| `TICK_MS` | `140` | Game loop interval in milliseconds |
+
+---
+
+## 📂 Project Structure
+
+```text
+.
+├── .github/workflows/ci.yml        # Node 22 syntax check + node:test suite
+├── .nojekyll                       # Serves static files cleanly on GitHub Pages
+├── index.html                      # Snake Game entrypoint
+├── styles.css                      # Responsive styling
+├── src/
+│   ├── game-logic.js               # Pure exported game logic (no DOM deps)
+│   └── main.js                     # Browser event loop & DOM renderer
+├── tests/
+│   └── game-logic.test.mjs         # 7 unit tests (node:test)
+├── *.ipynb                         # 8 ML & Python practice notebooks
+└── LICENSE                         # Apache License 2.0
+```
+
+## ⚠️ Limitations & Repo Note
+
+- **Mixed / grab-bag repository:** Combines a vanilla JS game with 8 standalone learning notebooks; existing notebook filenames (including minor spelling/spacing quirks) are kept intact to avoid breaking external links.
+- **Notebooks are not executed in CI:** Datasets for those notebooks are not bundled, so CI tests only the Snake Game JS modules.
+- **Generic repository name (`Project`):** Retained to preserve existing links.
 
 ---
 
 <div align="center">
-  <sub>From browser games to ML — built with ❤️</sub>
-</div>
 
+Built by [Prathamesh Jadhav](https://github.com/jadhav-prathamesh) · [LinkedIn](https://www.linkedin.com/in/prathmesh--jadhav) · [Apache 2.0 License](LICENSE)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:22c55e,50:15803d,100:0f172a&height=85&section=footer" width="100%" alt="Footer Wave"/>
+
+</div>
