@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:15803d,100:22c55e&height=175&section=header&text=Snake%20Game%20%26%20ML%20Notebooks&fontSize=34&fontColor=ffffff&fontAlignY=38&desc=Zero-Dependency%20Browser%20Snake%20Game%20%C2%B7%208%20Classic%20ML%20%26%20Python%20Notebooks&descSize=14&descColor=dcfce7&descAlignY=63" width="100%" alt="Snake Game and ML Notebooks Banner"/>
+<img src="assets/banner.svg" width="100%" alt="Snake Game & ML Notebooks Banner"/>
+
+<br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=22C55E&center=true&vCenter=true&width=680&height=44&lines=Zero-Dependency%20Browser%20Snake%20Game%20%28Live%29;Pure%20Game%20Logic%20%2B%207%20node%3Atest%20Unit%20Tests;Plus%208%20Exploratory%20ML%20%26%20Python%20Notebooks" alt="Snake Game & ML Notebooks Typing Animation"/>
 
 <br/>
 
@@ -158,6 +162,6 @@ No API keys, `.env` files, or build tools are required for the Snake Game.
 
 Built by [Prathamesh Jadhav](https://github.com/jadhav-prathamesh) · [LinkedIn](https://www.linkedin.com/in/prathmesh--jadhav) · [Apache 2.0 License](LICENSE)
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:22c55e,50:15803d,100:0f172a&height=85&section=footer" width="100%" alt="Footer Wave"/>
+<sub><em>Pure ES-module game logic · playable live on GitHub Pages.</em></sub>
 
 </div>
